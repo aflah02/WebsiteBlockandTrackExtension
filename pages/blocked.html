@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocked - Website Block & Track</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-container">
+    <div class="content-card">
+      <div class="icon-large danger">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+
+      <h1 id="siteName">This site is blocked</h1>
+      <p class="subtitle" id="blockReason">You've reached your daily limit</p>
+
+      <div class="blocked-info">
+        <div class="info-row" id="limitRow">
+          <span class="info-label">Daily Limit</span>
+          <span class="info-value" id="dailyLimit">30 minutes</span>
+        </div>
+        <div class="info-row" id="usedRow">
+          <span class="info-label">Time Used</span>
+          <span class="info-value" id="timeUsed">0 minutes</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" id="resetLabel">Resets In</span>
+          <span class="info-value highlight" id="resetTime">12 hours</span>
+        </div>
+      </div>
+
+      <div class="actions" id="actionButtons">
+        <button class="btn primary" id="extendBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          Extend 15 min
+        </button>
+        <button class="btn" id="resetBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Reset Today
+        </button>
+      </div>
+
+      <div class="stats-preview" id="statsPreview">
+        <h3>Today's Activity</h3>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-value" id="totalSites">0</span>
+            <span class="stat-label">Sites Visited</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="totalTime">0m</span>
+            <span class="stat-label">Total Time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', init);
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const domain = params.get('domain') || 'Unknown site';
+      const isAlways = params.get('always') === '1';
+
+      document.getElementById('siteName').textContent = domain + ' is blocked';
+
+      if (isAlways) {
+        document.getElementById('blockReason').textContent = 'This site is permanently blocked';
+        document.getElementById('limitRow').style.display = 'none';
+        document.getElementById('usedRow').style.display = 'none';
+        document.getElementById('resetLabel').textContent = 'Status';
+        document.getElementById('resetTime').textContent = 'Permanently blocked';
+        document.getElementById('actionButtons').style.display = 'none';
+      } else {
+        await loadSiteData(domain);
+      }
+
+      setupActions(domain);
+    }
+
+    async function loadSiteData(domain) {
+      try {
+        const site = await chrome.runtime.sendMessage({ type: 'getSite', domain });
+        const todayUsage = await chrome.runtime.sendMessage({ type: 'getTodayUsage' });
+
+        if (site && site.dailyLimitMinutes) {
+          document.getElementById('dailyLimit').textContent = site.dailyLimitMinutes + ' minutes';
+        }
+
+        if (todayUsage && todayUsage[domain]) {
+          document.getElementById('timeUsed').textContent = formatDuration(todayUsage[domain].totalSeconds);
+        }
+
+        updateResetTime();
+
+        const totalSites = Object.keys(todayUsage || {}).length;
+        let totalTime = 0;
+        for (const d of Object.keys(todayUsage || {})) {
+          totalTime += todayUsage[d].totalSeconds || 0;
+        }
+
+        document.getElementById('totalSites').textContent = totalSites;
+        document.getElementById('totalTime').textContent = formatDuration(totalTime);
+      } catch (e) {
+        console.error('Error loading data:', e);
+      }
+    }
+
+    function updateResetTime() {
+      const resetEl = document.getElementById('resetTime');
+      setInterval(() => {
+        const msUntilReset = getTimeUntilReset();
+        resetEl.textContent = formatTimeRemaining(msUntilReset);
+      }, 1000);
+    }
+
+    function setupActions(domain) {
+      document.getElementById('extendBtn')?.addEventListener('click', async () => {
+        try {
+          await chrome.runtime.sendMessage({ type: 'extendLimit', domain, minutes: 15 });
+          window.close();
+        } catch (e) {
+          console.error('Error extending limit:', e);
+        }
+      });
+
+      document.getElementById('resetBtn')?.addEventListener('click', async () => {
+        if (!confirm('Reset today\'s usage for all sites? You\'ll be able to browse again.')) return;
+
+        try {
+          await chrome.runtime.sendMessage({ type: 'resetTodayUsage', domain });
+          window.close();
+        } catch (e) {
+          console.error('Error resetting:', e);
+        }
+      });
+    }
+
+    function formatDuration(seconds) {
+      if (!seconds) return '0m';
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return minutes + 'm';
+      const hours = Math.floor(minutes / 60);
+      const remainingMinutes = minutes % 60;
+      return remainingMinutes === 0 ? hours + 'h' : hours + 'h ' + remainingMinutes + 'm';
+    }
+
+    function getTimeUntilReset() {
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(0, 0, 0, 0);
+      return tomorrow.getTime() - now.getTime();
+    }
+
+    function formatTimeRemaining(ms) {
+      const totalSeconds = Math.ceil(ms / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      if (hours > 0) {
+        return hours + 'h ' + minutes + 'm';
+      }
+      return minutes + 'm ' + seconds + 's';
+    }
+  </script>
+</body>
+</html>

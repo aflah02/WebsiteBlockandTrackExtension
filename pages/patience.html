@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take a Breath - Website Block & Track</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-container patience-theme">
+    <div class="content-card patience-card">
+      <div class="countdown-ring">
+        <svg viewBox="0 0 120 120" style="transform: rotate(-90deg);">
+          <circle cx="60" cy="60" r="54" stroke="#30363D" stroke-width="8" fill="none"/>
+          <circle cx="60" cy="60" r="54" stroke="#D29922" stroke-width="8" fill="none"
+            stroke-dasharray="339.292"
+            stroke-dashoffset="0"
+            stroke-linecap="round"
+            id="progressRing"/>
+        </svg>
+        <div class="countdown-text">
+          <span id="seconds" class="seconds-number">60</span>
+          <span class="seconds-label">seconds</span>
+        </div>
+      </div>
+
+      <div class="icon-large warning">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+
+      <h1 id="siteName">Take a breath</h1>
+      <p class="subtitle" id="siteDomain">youtube.com</p>
+
+      <p class="message">
+        Your session will begin shortly.<br>
+        Use this time mindfully.
+      </p>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">Please wait...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', init);
+
+    const TOTAL_SECONDS = 60;
+    let secondsRemaining = TOTAL_SECONDS;
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const domain = params.get('domain') || 'this site';
+
+      document.getElementById('siteDomain').textContent = domain;
+
+      // Get custom countdown from settings if available
+      try {
+        const settings = await chrome.runtime.sendMessage({ type: 'getSettings' });
+        if (settings && settings.patienceCountdownSeconds) {
+          secondsRemaining = settings.patienceCountdownSeconds;
+        }
+      } catch (e) {
+        // Use default
+      }
+
+      document.getElementById('seconds').textContent = secondsRemaining;
+      startCountdown();
+    }
+
+    function startCountdown() {
+      const progressRing = document.getElementById('progressRing');
+      const secondsEl = document.getElementById('seconds');
+      const progressFill = document.getElementById('progressFill');
+      const progressLabel = document.getElementById('progressLabel');
+
+      const circumference = 2 * Math.PI * 54; // 339.292
+
+      const interval = setInterval(() => {
+        secondsRemaining--;
+        secondsEl.textContent = secondsRemaining;
+
+        // Update progress ring
+        const progress = ((TOTAL_SECONDS - secondsRemaining) / TOTAL_SECONDS) * 100;
+        const offset = circumference * (1 - (progress / 100));
+        progressRing.style.strokeDashoffset = offset;
+
+        // Update progress bar
+        progressFill.style.width = progress + '%';
+
+        if (secondsRemaining <= 0) {
+          clearInterval(interval);
+
+          // Notify background and close
+          const urlParams = new URLSearchParams(window.location.search);
+          const domain = urlParams.get('domain');
+
+          chrome.runtime.sendMessage({
+            type: 'patienceComplete',
+            domain: domain
+          }, () => {
+            window.close();
+          });
+        }
+      }, 1000);
+    }
+
+    // Prevent navigation away
+    window.addEventListener('beforeunload', (e) => {
+      e.preventDefault();
+      e.returnValue = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Block & Track - Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        <h1>Website Block</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="sites">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          Sites
+        </button>
+        <button class="nav-item" data-view="stats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          Statistics
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="version">v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Dashboard View -->
+      <section id="dashboard-view" class="view active">
+        <header class="view-header">
+          <h2>Dashboard</h2>
+          <p class="view-subtitle">Your productivity overview</p>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-stats">
+          <div class="stat-card large">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="timeSaved">0h 0m</div>
+              <div class="stat-label">Time Saved</div>
+            </div>
+          </div>
+          <div class="stat-card large">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="totalVisits">0</div>
+              <div class="stat-label">Sessions Blocked</div>
+            </div>
+          </div>
+          <div class="stat-card large">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 20V10M12 20V4M6 20v-6"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="dailyAvg">0m</div>
+              <div class="stat-label">Daily Average</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Chart -->
+        <div class="chart-card">
+          <h3>Weekly Activity</h3>
+          <div class="chart-container" id="weeklyChart">
+            <div class="chart-bars">
+              <div class="chart-bar" data-day="Mon"><span class="bar-value">0m</span></div>
+              <div class="chart-bar" data-day="Tue"><span class="bar-value">0m</span></div>
+              <div class="chart-bar" data-day="Wed"><span class="bar-value">0m</span></div>
+              <div class="chart-bar" data-day="Thu"><span class="bar-value">0m</span></div>
+              <div class="chart-bar" data-day="Fri"><span class="bar-value">0m</span></div>
+              <div class="chart-bar" data-day="Sat"><span class="bar-value">0m</span></div>
+              <div class="chart-bar" data-day="Sun"><span class="bar-value">0m</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Sites -->
+        <div class="top-sites-card">
+          <h3>Top Sites This Week</h3>
+          <div id="topSitesList" class="top-sites-list">
+            <div class="empty-state">
+              <span>No data yet</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sites View -->
+      <section id="sites-view" class="view">
+        <header class="view-header">
+          <h2>Sites</h2>
+          <button id="addSiteBtn" class="btn primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Site
+          </button>
+        </header>
+
+        <div class="sites-list" id="sitesList">
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+            </svg>
+            <h3>No sites configured</h3>
+            <p>Add sites to start tracking and blocking</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics View -->
+      <section id="stats-view" class="view">
+        <header class="view-header">
+          <h2>Statistics</h2>
+          <div class="view-actions">
+            <select id="statsRange" class="select">
+              <option value="7">Last 7 days</option>
+              <option value="14">Last 14 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+            <button id="exportBtn" class="btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Export
+            </button>
+          </div>
+        </header>
+
+        <div class="stats-content">
+          <div class="chart-card full-width">
+            <h3>Usage Over Time</h3>
+            <div class="chart-container" id="usageChart">
+              <div class="chart-placeholder">
+                <span>Loading chart data...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-table-card">
+            <h3>Detailed Breakdown</h3>
+            <div id="statsTable" class="stats-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Site</th>
+                    <th>Time</th>
+                    <th>Visits</th>
+                    <th>Mode</th>
+                  </tr>
+                </thead>
+                <tbody id="statsTableBody">
+                  <tr>
+                    <td colspan="4" class="empty-cell">No data available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="settings-view" class="view">
+        <header class="view-header">
+          <h2>Settings</h2>
+        </header>
+
+        <div class="settings-content">
+          <div class="settings-section">
+            <h3>Default Limits</h3>
+            <div class="setting-item">
+              <label for="defaultLimit">Daily time limit for new sites</label>
+              <div class="setting-input-group">
+                <input type="number" id="defaultLimit" min="1" max="480" value="30">
+                <span>minutes</span>
+              </div>
+            </div>
+            <div class="setting-item">
+              <label for="patienceSeconds">Patience countdown duration</label>
+              <div class="setting-input-group">
+                <input type="number" id="patienceSeconds" min="10" max="300" value="60">
+                <span>seconds</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Notifications</h3>
+            <div class="setting-item toggle-setting">
+              <label for="showNotifications">Show notification when limit reached</label>
+              <label class="toggle">
+                <input type="checkbox" id="showNotifications" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Data Management</h3>
+            <div class="setting-item">
+              <label>Data retention period</label>
+              <select id="dataRetention" class="select">
+                <option value="30">30 days</option>
+                <option value="60">60 days</option>
+                <option value="90" selected>90 days</option>
+              </select>
+            </div>
+            <div class="setting-actions">
+              <button id="exportAllBtn" class="btn">Export All Data</button>
+              <button id="clearDataBtn" class="btn danger">Clear All Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit Site Modal -->
+  <div id="siteModal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Site</h3>
+        <button class="modal-close" id="modalClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="siteForm" class="modal-form">
+        <input type="hidden" id="siteDomain" value="">
+
+        <div class="form-group">
+          <label for="siteUrl">Domain</label>
+          <input type="text" id="siteUrl" placeholder="youtube.com" required>
+          <span class="form-hint">Enter the domain (e.g., youtube.com, twitter.com)</span>
+        </div>
+
+        <div class="form-group">
+          <label for="siteLabel">Label (optional)</label>
+          <input type="text" id="siteLabel" placeholder="YouTube">
+        </div>
+
+        <div class="form-group">
+          <label for="siteMode">Mode</label>
+          <select id="siteMode">
+            <option value="patience">Patience Mode</option>
+            <option value="block">Block Mode</option>
+            <option value="always">Always Block (Permaban)</option>
+          </select>
+          <span class="form-hint">Patience = countdown, Block = daily limit, Always = block immediately</span>
+        </div>
+
+        <div class="form-group" id="limitGroup">
+          <label for="siteLimit">Daily Limit (minutes)</label>
+          <input type="number" id="siteLimit" min="0" max="480" value="30">
+          <span class="form-hint">Set to 0 for permaban (use "Always Block" mode instead)</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn" id="cancelSiteBtn">Cancel</button>
+          <button type="submit" class="btn primary">Save Site</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
